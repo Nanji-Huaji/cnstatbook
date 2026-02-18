@@ -33,6 +33,14 @@ class CNStatbook:
         self.loader = Loader(data=data)
         self.data = self.loader.data
 
+    async def get_from(self, data: pd.DataFrame, target_indicator: str, enable_concurrent_caching: bool = True):
+        """
+        Loads data from a pandas DataFrame and retrieves the target indicator asynchronously.
+        Note: This updates the internal state of the CNStatbook instance.
+        """
+        self.load_from_dataframe(data)
+        return await self.get(target_indicator, enable_concurrent_caching=enable_concurrent_caching)
+
     @use_code_cache_async
     async def _generate_code(self, target: str, available_columns: list[str], dataset_hash: str):
         """

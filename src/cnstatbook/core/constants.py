@@ -1,10 +1,15 @@
+import pathlib
 import enum
 
+# Get the absolute path to the data directory
+_CORE_DIR = pathlib.Path(__file__).parent
+_DATA_DIR = _CORE_DIR.parent / "data"
+
 class RegionLevel(str, enum.Enum):
-    nation = 'nation'
-    province = 'province'
-    city = 'city'
-    county = "src/cnstatbook/data/county.xlsx"
+    nation = str(_DATA_DIR / "nation.xlsx")
+    province = str(_DATA_DIR / "province.xlsx")
+    city = str(_DATA_DIR / "city.xlsx")
+    county = str(_DATA_DIR / "county.xlsx")
 
 
 class Prompt:
